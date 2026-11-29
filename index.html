@@ -54,6 +54,9 @@ p{margin:0}
 .top nav a.lk:hover{color:var(--ink);background:var(--panel2)}
 @media (max-width:640px){.top nav a.lk.opt{display:none}.brand b{font-size:1.1rem}}
 .top .btn{padding:8px 16px;font-size:.9rem}
+/* probar el libro (modo muestra) */
+.probar{margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:20px 22px;border-radius:var(--r);background:linear-gradient(135deg,color-mix(in srgb,var(--lavanda) 22%,var(--panel)),color-mix(in srgb,var(--dorado) 14%,var(--panel)));border:1px solid var(--line)}
+.probar h3{font-size:1.45rem;color:var(--azul-deep)}.probar p{color:var(--muted);margin-top:4px;max-width:60ch}
 /* cita de la contraportada */
 .cita{text-align:center;padding:38px 16px 8px;max-width:760px;margin:0 auto}
 .cita .orn{display:block;height:14px;margin:0 auto 14px;width:160px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 14'%3E%3Cpath d='M0 7h62M98 7h62' stroke='%23C99A2E' stroke-width='1.2'/%3E%3Ccircle cx='80' cy='7' r='3' fill='%23C99A2E'/%3E%3Cpath d='M66 7c4-5 8-5 10 0M94 7c-4-5-8-5-10 0' fill='none' stroke='%238C7BB8' stroke-width='1.3'/%3E%3C/svg%3E") center/contain no-repeat}
@@ -185,6 +188,46 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 @keyframes sp{to{transform:rotate(360deg)}}
 
 /* elegir moneda (Recurrente) */
+
+/* ---- Instituciones ---- */
+.inst-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;margin-top:24px;align-items:start}
+@media (max-width:860px){.inst-grid{grid-template-columns:1fr}}
+.inst-col{display:flex;flex-direction:column;gap:18px}
+.inst-inc{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:560px){.inst-inc{grid-template-columns:1fr}}
+.inst-inc>div{background:var(--panel);border:1.5px solid var(--line);border-radius:16px;padding:16px 18px}
+.inst-inc ul{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px;font-size:.94rem}
+.tramos{width:100%;border-collapse:separate;border-spacing:0;background:var(--panel);border:1.5px solid var(--line);border-radius:16px;overflow:hidden;font-size:.97rem}
+.tramos th{background:var(--azul-deep);color:#fff;text-align:left;padding:10px 16px;font-size:.85rem;letter-spacing:.04em}
+:root[data-theme="dark"] .tramos th{color:#10161d}
+.tramos td{padding:10px 16px;border-top:1px solid var(--line)}
+.tramos td:last-child{font-weight:800;font-variant-numeric:tabular-nums}
+.tramos tr.on td{background:color-mix(in srgb,var(--dorado) 16%,var(--panel))}
+.tramos small{font-weight:600;color:var(--muted)}
+.calc{background:color-mix(in srgb,var(--lavanda) 20%,var(--panel));border:1.5px dashed var(--lav-deep);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.calc-res{font-size:.98rem}.calc-res b{font-size:1.25rem;color:var(--azul-deep)}
+.inst-form{background:var(--panel);border:1.5px solid var(--line);border-radius:20px;padding:22px 20px;display:flex;flex-direction:column;gap:14px}
+.inst-form h3{margin:0}
+.inst-form textarea{font:1rem var(--body);padding:11px 13px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);width:100%;resize:vertical}
+.inst-form .dos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:480px){.inst-form .dos{grid-template-columns:1fr}}
+.opc{font-weight:500;color:var(--muted)}
+.quiere{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.quiere legend{font-weight:700;font-size:.92rem;margin-bottom:6px}
+.quiere label{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer}
+.quiere label:has(input:checked){border-color:var(--dorado);background:color-mix(in srgb,var(--dorado) 12%,var(--panel))}
+.quiere input{margin-top:4px;accent-color:var(--dorado-ink)}
+.quiere small{display:block;color:var(--muted);font-size:.84rem}
+
+.pagar-ya{margin-top:12px;padding-top:12px;border-top:1px dashed var(--lav-deep);display:flex;flex-direction:column;gap:10px}
+.pagar-ya input{font:1rem var(--body);padding:11px 13px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);width:100%}
+.pagar-ya input.falta{border-color:var(--bad)}
+#instPago .checkout{grid-template-columns:1fr;margin-top:0}
+.activar{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;background:color-mix(in srgb,var(--verde) 8%,var(--panel));border:1.5px solid var(--line);border-radius:20px;padding:26px 24px}
+@media (max-width:760px){.activar{grid-template-columns:1fr}}
+.activar h2{margin:4px 0 8px}
+#canjeForm{display:flex;flex-direction:column;gap:12px}
+#canjeCod{text-transform:uppercase;letter-spacing:.08em;font-weight:700}
 .monsel{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
 .monsel button{border:1.5px solid var(--line);background:var(--panel);color:var(--ink);border-radius:12px;padding:9px 8px;font:700 .95rem var(--body);cursor:pointer;line-height:1.25}
 .monsel button small{display:block;font-weight:600;font-size:.76rem;color:var(--muted)}
@@ -216,6 +259,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
     <nav aria-label="Principal">
       <a class="lk opt" href="#muestra">Muestra</a>
       <a class="lk opt" href="#planes">Planes</a>
+      <a class="lk opt" href="#instituciones">Instituciones</a>
       <a class="lk opt" href="#preguntas">Preguntas</a>
       <a class="btn ghost" href="app.html">Ya compré · Entrar</a>
     </nav>
@@ -268,6 +312,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
         <div class="stabs" id="stabs" role="tablist" aria-label="Fábulas de muestra"></div>
         <div id="sampleBox"><p class="note"><span class="spin"></span> Cargando la muestra…</p></div>
       </div>
+      <div class="probar">
+        <div>
+          <h3>Pruebe el libro por dentro</h3>
+          <p>Entre al libro digital sin comprar: recorra sus secciones y juegue los 13 juegos para niños, adolescentes, adultos y toda la familia, con las fábulas de muestra.</p>
+        </div>
+        <a class="btn gold" href="app.html?demo=1">🎮 Probar el libro y los juegos</a>
+      </div>
     </section>
 
     <section class="sec" id="planes">
@@ -281,10 +332,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
         <div style="display:flex;flex-direction:column;gap:14px">
           <div class="eyebrow">Paso 1 de 2 · Su acceso</div>
           <h3 id="coTitle">Libro digital</h3>
-          <label class="field">Correo para entrar al libro<input type="email" id="coEmail" autocomplete="email" placeholder="correo@ejemplo.com"></label>
+          <label class="field"><span id="coEmailLbl">Correo para entrar al libro</span><input type="email" id="coEmail" autocomplete="email" placeholder="correo@ejemplo.com"></label>
           <label class="field">Confirme el correo<input type="email" id="coEmail2" autocomplete="email" placeholder="Escríbalo de nuevo"></label>
-          <label class="chk"><input type="checkbox" id="coTerms"><span>Acepto los <a href="#terminos">términos de la licencia personal</a>: es para mi uso y el de mi familia en hasta <b id="coDevs">3</b> dispositivos, y no compartiré mi acceso ni el contenido.</span></label>
-          <p class="note">Este correo será su llave de acceso. Puede ser distinto al de la tarjeta o la cuenta con la que paga.</p>
+          <label class="chk"><input type="checkbox" id="coTerms"><span id="coTermsTxt">Acepto los <a href="#terminos">términos de la licencia personal</a>: es para mi uso y el de mi familia en hasta <b id="coDevs">3</b> dispositivos, y no compartiré mi acceso ni el contenido.</span></label>
+          <p class="note" id="coLlave">Este correo será su llave de acceso. Puede ser distinto al de la tarjeta o la cuenta con la que paga.</p>
         </div>
         <div style="display:flex;flex-direction:column;gap:14px">
           <div class="eyebrow">Paso 2 de 2 · Pago</div>
@@ -297,6 +348,60 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
         </div>
       </div>
       <div class="checkout" id="doneBox" hidden style="grid-template-columns:1fr"></div>
+    </section>
+
+
+    <section class="sec" id="instituciones" hidden>
+      <div class="eyebrow">Instituciones</div>
+      <h2>Para colegios, universidades, empresas y organizaciones</h2>
+      <p class="intro">Lleve el bienestar integral a todo su equipo. El precio por persona baja según cuántas personas participan, y el plan dura 12 meses. ¿Ya tiene un código? <a href="#activar">Active su acceso aquí</a>.</p>
+      <div class="inst-grid">
+        <div class="inst-col">
+          <div class="inst-inc">
+            <div><b>Cada persona recibe</b><ul><li>📖 El libro digital de por vida, con juegos y diario</li><li>🧭 Su evaluación IEBI-M13 con informe personal</li><li>🌱 12 meses del Programa MIELSY según su resultado</li></ul></div>
+            <div><b>La institución recibe</b><ul><li>📊 Informes grupales del bienestar, siempre anónimos (mínimo 5 personas)</li><li>🤝 Acompañamiento de Editorial MIELSY para la puesta en marcha</li><li>🧾 Propuesta formal y factura</li></ul></div>
+          </div>
+          <table class="tramos" aria-label="Precios por cantidad de usuarios"><thead><tr><th>Personas</th><th>Por persona al año</th></tr></thead><tbody id="instTramos"></tbody></table>
+          <div class="calc">
+            <label class="field">¿Cuántas personas participarían?<input type="number" id="instN" min="1" max="1000000" inputmode="numeric" placeholder="Ej.: 40"></label>
+            <div class="calc-res" id="instRes" aria-live="polite">Escriba un número y le mostramos la inversión estimada.</div>
+          </div>
+          <div id="instPago"></div>
+        </div>
+        <form class="inst-form" id="instForm" novalidate>
+          <h3>Hablemos</h3>
+          <p class="note" style="margin:0">Cuéntenos en qué punto está. Le respondemos en un máximo de un día hábil.</p>
+          <fieldset class="quiere"><legend>¿Qué desea hacer?</legend>
+            <label><input type="radio" name="quiere" value="REUNION"><span><b>Reunirnos antes</b><small>Presencial o en línea, para conocer el programa</small></span></label>
+            <label><input type="radio" name="quiere" value="CONTRATAR"><span><b>Contratar ya</b><small>Envíenme la propuesta formal y los datos de pago</small></span></label>
+            <label><input type="radio" name="quiere" value="INFO"><span><b>Solo información</b><small>Estoy explorando opciones por ahora</small></span></label>
+          </fieldset>
+          <label class="field">Institución<input id="instNom" maxlength="120" autocomplete="organization"></label>
+          <div class="dos"><label class="field">Su nombre<input id="instCon" maxlength="80" autocomplete="name"></label>
+          <label class="field"><span>Cargo <span class="opc">(opcional)</span></span><input id="instCargo" maxlength="80" autocomplete="organization-title"></label></div>
+          <label class="field">Correo<input type="email" id="instEmail" maxlength="120" autocomplete="email" placeholder="correo@institucion.org"></label>
+          <div class="dos"><label class="field">País<input id="instPais" maxlength="40" autocomplete="country-name"></label>
+          <label class="field"><span>Teléfono <span class="opc">(opcional)</span></span><input type="tel" id="instTel" maxlength="20" autocomplete="tel" placeholder="+502 …"></label></div>
+          <label class="field"><span>Mensaje <span class="opc">(opcional)</span></span><textarea id="instMsg" maxlength="800" rows="3" placeholder="Fechas, necesidades, preguntas…"></textarea></label>
+          <button class="btn gold" type="submit" id="instBtn">Enviar</button>
+          <div class="fb" id="instFb" aria-live="polite"></div>
+          <p class="note" style="margin:0">Usamos sus datos solo para responderle. También puede escribirnos a <a id="instMail" href="mailto:direccion@mielsy.org">direccion@mielsy.org</a>.</p>
+        </form>
+      </div>
+    </section>
+    <section class="sec" id="activar">
+      <div class="activar">
+        <div><div class="eyebrow">¿Su institución le dio un código?</div>
+          <h2>Active su acceso</h2>
+          <p class="note">Escriba el código que le compartió su colegio, universidad, empresa u organización y su correo personal. Recibirá el libro de por vida y 12 meses del Programa MIELSY.</p></div>
+        <form id="canjeForm" novalidate>
+          <label class="field">Código de su institución<input id="canjeCod" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="EJEMPLO-AB23CD45"></label>
+          <label class="field">Su correo<input type="email" id="canjeEmail" maxlength="120" autocomplete="email" placeholder="correo@ejemplo.com"></label>
+          <label class="field">Confirme su correo<input type="email" id="canjeEmail2" maxlength="120" autocomplete="email" placeholder="Escríbalo de nuevo"></label>
+          <button class="btn gold" type="submit" id="canjeBtn">Activar mi acceso</button>
+          <div class="fb" id="canjeFb" aria-live="polite"></div>
+        </form>
+      </div>
     </section>
 
     <section class="sec" id="preguntas">
@@ -459,7 +564,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
   function renderPlanes() {
     const box = $('#plans'); box.innerHTML = '';
     const renov = CONF.planes.find(p => p.codigo === 'RENOVACION');
-    CONF.planes.filter(p => p.codigo !== 'RENOVACION').forEach(p => {
+    CONF.planes.filter(p => p.codigo !== 'RENOVACION' && p.codigo !== 'INSTITUCIONAL').forEach(p => {
       const inc = new Set(p.incluye);
       const items = [['libro', inc.has('libro')], ['juegos', inc.has('libro')], ['diario', inc.has('libro')], ['iebi', inc.has('iebi')], ['programa', inc.has('programa')], ['pro', inc.has('pro')]];
       const star = p.codigo === 'LIBRO', disp = p.aLaVenta && (p.precio > 0 || p.codigo === 'PRO');
@@ -467,13 +572,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
       const soon = !p.aLaVenta && p.codigo !== 'PRO';
       let btn;
       if (vend) { btn = h('button', { class: 'btn ' + (star ? 'gold' : ''), 'data-plan': p.codigo }, 'Comprar'); btn.onclick = () => elegir(p); }
-      else if (p.codigo === 'PRO' && p.aLaVenta) { btn = h('button', { class: 'btn ghost', 'data-plan': p.codigo }, 'Solicitar cotización'); btn.onclick = () => abrirSolicitud(p); }
+      else if (p.codigo === 'PRO' && p.aLaVenta) { btn = h('a', { class: 'btn ghost', href: '#instituciones', 'data-plan': p.codigo }, 'Ver precios para instituciones'); }
       else if (p.aLaVenta && p.precio > 0) { btn = h('button', { class: 'btn ' + (star ? 'gold' : ''), 'data-plan': p.codigo }, 'Comprar'); btn.onclick = () => abrirSolicitud(p); } // sin PayPal: transferencia o depósito
       else btn = h('button', { class: 'btn ghost', disabled: '' }, soon ? 'Próximamente' : 'No disponible');
       box.append(h('div', { class: 'plan' + (star ? ' star' : '') },
         disp ? h('span', { class: 'tag' }, 'Disponible') : soon ? h('span', { class: 'tag soon' }, 'Próximamente') : null,
         h('h3', {}, p.nombre),
-        h('div', { class: 'price' }, p.precio > 0 ? '$' + p.precio.toFixed(p.precio % 1 ? 2 : 0) : 'A medida', ' ', h('small', {}, p.precio > 0 ? 'USD · pago único' : '')),
+        h('div', { class: 'price' }, p.precio > 0 ? '$' + p.precio.toFixed(p.precio % 1 ? 2 : 0) : p.codigo === 'PRO' && tramos().length ? h('span', {}, h('small', {}, 'desde '), '$' + Math.min(...tramos().map(t => t.precio))) : 'A medida', ' ', h('small', {}, p.precio > 0 ? 'USD · pago único' : p.codigo === 'PRO' && tramos().length ? 'USD por persona al año' : '')),
         p.precio > 0 && CONF.recurrente ? h('div', { class: 'precio-q' }, 'o Q' + quetzales(p), ' ', h('small', {}, 'quetzales')) : null,
         // Qué dura cada cosa: el libro es de por vida; el programa, los meses del plan
         h('div', { class: 'dura' }, inc.has('libro') ? h('span', {}, '📖 Libro de por vida') : null,
@@ -503,6 +608,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
     });
     return ppLoaded;
   }
+  const datosInst = () => PLAN && PLAN.inst ? { usuarios: PLAN.inst.n, institucion: PLAN.inst.nombre } : {};
   const emailOk = e => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
   function validar() {
     const a = $('#coEmail').value.trim().toLowerCase(), b = $('#coEmail2').value.trim().toLowerCase(), t = $('#coTerms').checked;
@@ -515,17 +621,25 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
     return !m;
   }
   ['#coEmail', '#coEmail2', '#coTerms'].forEach(s => $(s).addEventListener('input', validar));
+  const TERMINOS_PERSONAL = $('#coTermsTxt').innerHTML;
   async function elegir(p) {
     PLAN = p;
+    // El mismo pago sirve para instituciones: se muestra dentro de su sección y con otros textos
+    if (p.inst) $('#instPago').append($('#checkout'), $('#doneBox')); else $('#renovar').after($('#checkout'), $('#doneBox'));
+    $('#coEmailLbl').textContent = p.inst ? 'Correo de la persona responsable (ahí le enviaremos el código para su equipo)' : 'Correo para entrar al libro';
+    $('#coTermsTxt').innerHTML = p.inst ? 'Acepto que el código es para el personal o los estudiantes de <b>' + p.inst.nombre.replace(/[<>&]/g, '') + '</b>, que cada persona activa su propio acceso con su correo y que cada uso ocupa una de las <b>' + p.inst.n + '</b> plazas.' : TERMINOS_PERSONAL;
+    if (!elegir.txt) elegir.txt = { llave: $('#coLlave').innerHTML, seg: $('#coSeg').innerHTML };
+    $('#coLlave').innerHTML = p.inst ? 'A este correo llegará el código para su equipo. Puede ser distinto al de la tarjeta con la que paga.' : elegir.txt.llave;
+    $('#coSeg').innerHTML = p.inst ? 'El pago se procesa en una plataforma segura; nunca vemos los datos de su tarjeta. Al confirmarse, le llega al instante el código para su equipo.' : elegir.txt.seg;
     $('#checkout').hidden = false; $('#doneBox').hidden = true;
     $('#coTitle').textContent = p.nombre; $('#coName').textContent = p.nombre;
     $('#coPrice').textContent = $('#coTotal').textContent = '$' + p.precio.toFixed(2) + ' ' + CONF.moneda;
-    $('#coDevs').textContent = p.dispositivos;
+    if (!p.inst) $('#coDevs').textContent = p.dispositivos;
     $('#checkout').scrollIntoView({ behavior: 'smooth', block: 'start' });
     setTimeout(() => $('#coEmail').focus({ preventScroll: true }), 400);
     validar();
     $('#reWrap').hidden = !CONF.recurrente; $('#reMon').hidden = !CONF.recurrente; $('#ppWrap').hidden = !CONF.paypalClientId;
-    $('#coAltP').hidden = !CONF.transferencia;
+    $('#coAltP').hidden = !CONF.transferencia || !!p.inst;
     if (CONF.recurrente) pintarMonedas(p);
     if (!CONF.paypalClientId) return;
     const box = $('#ppBox');
@@ -537,7 +651,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
       style: { layout: 'vertical', shape: 'pill', color: 'gold', label: 'pay' },
       onClick: (data, actions) => validar() ? actions.resolve() : actions.reject(),
       createOrder: async () => {
-        const r = await api('crearOrden', { plan: PLAN.codigo, email: $('#coEmail').value.trim().toLowerCase() });
+        const r = await api('crearOrden', Object.assign({ plan: PLAN.codigo, email: $('#coEmail').value.trim().toLowerCase() }, datosInst()));
         if (!r.ok) { errorCompra($('#coFb'), r.error); throw new Error(r.error); }
         return r.orderID;
       },
@@ -545,7 +659,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
         $('#coFb').className = 'fb'; $('#coFb').innerHTML = '<span class="spin"></span> Confirmando su pago y activando la licencia…';
         let r = await api('capturarOrden', { orderID: data.orderID });
         if (!r.ok && r.error === 'RED') r = await api('capturarOrden', { orderID: data.orderID });
-        if (r.ok) return listo(r.email);
+        if (r.ok) return listo(r.email, r.institucional);
         if (r.error === 'PAGO_PENDIENTE') return pendiente(r.email || $('#coEmail').value);
         $('#coFb').className = 'fb bad'; $('#coFb').textContent = err(r.error);
       },
@@ -575,7 +689,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
   $('#reBtn').onclick = async () => {
     if (!validar()) return;
     const fb = $('#coFb'); $('#reBtn').disabled = true; fb.className = 'fb'; fb.innerHTML = '<span class="spin"></span> Abriendo el pago seguro…';
-    const r = await api('crearCheckout', { plan: PLAN.codigo, email: $('#coEmail').value.trim().toLowerCase(), moneda: MONEDA || 'USD' });
+    const r = await api('crearCheckout', Object.assign({ plan: PLAN.codigo, email: $('#coEmail').value.trim().toLowerCase(), moneda: MONEDA || 'USD' }, datosInst()));
     if (!r.ok) { $('#reBtn').disabled = false; errorCompra(fb, r.error); return; }
     try { window.top.location.href = r.url; } catch (e) { window.open(r.url, '_blank'); }
   };
@@ -590,7 +704,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
     let r;
     for (let i = 0; i < 8; i++) {
       r = await api('verificarPago', { ped });
-      if (r.ok) { history.replaceState(null, '', location.pathname); return listo(r.email); }
+      if (r.ok) { history.replaceState(null, '', location.pathname); return listo(r.email, r.institucional); }
       if (r.error !== 'PAGO_PENDIENTE' && r.error !== 'RED' && r.error !== 'PASARELA_NO_RESPONDE') break;
       await new Promise(ok => setTimeout(ok, 3000));
     }
@@ -598,9 +712,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
     if (r.error === 'PAGO_PENDIENTE') return pendiente(r.email || 'su correo', true);
     d.innerHTML = ''; d.append(h('div', { class: 'done' }, h('h3', {}, 'No pudimos confirmar el pago'), h('p', { class: 'fb bad' }, err(r.error))));
   }
-  function listo(email) {
+  function listo(email, inst) {
     const app = (CFG.APP_URL || 'app.html') + '?email=' + encodeURIComponent(email);
     $('#checkout').hidden = true; const d = $('#doneBox'); d.hidden = false; d.innerHTML = '';
+    if (inst) {
+      d.append(h('div', { class: 'done' }, h('div', { class: 'big' }, '✓'), h('h3', {}, '¡Gracias! Su plan institucional está activo'),
+        h('p', {}, 'Enviamos a ', h('b', {}, email), ' el código de acceso para su equipo, con el enlace y las instrucciones para compartirlo.'),
+        h('p', { class: 'note' }, 'Cada persona entra al enlace, escribe su correo y su acceso se activa al momento. Si no ve el correo en unos minutos, revise la carpeta de spam.')));
+      d.scrollIntoView({ behavior: 'smooth', block: 'center' }); return;
+    }
     d.append(h('div', { class: 'done' }, h('div', { class: 'big' }, '✓'), h('h3', {}, '¡Gracias! Su licencia está activa'),
       h('p', {}, 'Enviamos un correo de bienvenida a ', h('b', {}, email), '. Ya puede entrar: le pediremos un código que llegará a ese mismo correo.'),
       h('a', { class: 'btn gold', href: app, target: window.top !== window.self ? '_blank' : '_self' }, 'Entrar a mis fábulas')));
@@ -685,6 +805,89 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
       h('button', { class: 'btn ghost', type: 'button', onclick: cerrarSol }, 'Listo'));
   }
 
+
+  /* ---------- instituciones ---------- */
+  const tramos = () => (CONF && CONF.institucional) || [];
+  const usd = n => 'US$' + n.toLocaleString('en-US');
+  const gtq = n => 'Q' + Math.ceil(n * ((CONF && CONF.tipoCambio) || 7.8)).toLocaleString('en-US');
+  function renderInstituciones() {
+    const t = tramos(), sec = $('#instituciones'); sec.hidden = !t.length; if (!t.length) return;
+    if (CONF.soporte) { $('#instMail').href = 'mailto:' + CONF.soporte; $('#instMail').textContent = CONF.soporte; }
+    const tb = $('#instTramos'); tb.innerHTML = '';
+    t.forEach((x, i) => tb.append(h('tr', { 'data-i': i }, h('td', {}, x.desde + ' a ' + x.hasta), h('td', {}, usd(x.precio), ' ', h('small', {}, 'o ' + gtq(x.precio))))));
+    tb.append(h('tr', { 'data-i': 'mas' }, h('td', {}, 'Más de ' + t[t.length - 1].hasta), h('td', {}, 'A cotizar')));
+    calcular();
+  }
+  function calcular() {
+    if (PLAN && PLAN.inst) { $('#checkout').hidden = true; PLAN = null; } // cambió la cantidad: el pago anterior ya no vale
+    const t = tramos(), n = Math.floor(Number($('#instN').value)), res = $('#instRes');
+    document.querySelectorAll('#instTramos tr').forEach(r => r.classList.remove('on'));
+    if (!(n > 0)) { res.textContent = 'Escriba un número y le mostramos la inversión estimada.'; return; }
+    const i = t.findIndex(x => n >= x.desde && n <= x.hasta);
+    if (i > -1) {
+      const x = t[i]; document.querySelector(`#instTramos tr[data-i="${i}"]`).classList.add('on');
+      res.innerHTML = ''; res.append(h('div', {}, n + ' personas × ' + usd(x.precio) + ' = ', h('b', {}, usd(x.precio * n)), ' al año'), h('small', { class: 'note' }, 'Equivale a ' + gtq(x.precio * n) + '.'));
+      if (CONF.recurrente || CONF.paypalClientId) {
+        const nom = h('input', { oninput: e => e.target.classList.remove('falta'), id: 'instPagoNom', maxlength: '100', autocomplete: 'organization', placeholder: 'Nombre de la institución', value: $('#instNom').value });
+        const b = h('button', { class: 'btn gold', type: 'button' }, '💳 Pagar ahora · ' + usd(x.precio * n));
+        b.onclick = () => { const v = nom.value.trim(); if (v.length < 2) { nom.focus(); nom.classList.add('falta'); return; }
+          $('#instNom').value = v; elegir({ codigo: 'INSTITUCIONAL', nombre: 'Plan institucional · ' + n + ' personas', precio: x.precio * n, dispositivos: 3, inst: { nombre: v, n } }); };
+        res.append(h('div', { class: 'pagar-ya' }, h('b', {}, '¿Ya decidió? Pague en línea y reciba al instante el código para su equipo'), nom, b,
+          h('small', { class: 'note' }, 'Con tarjeta' + (CONF.paypalClientId ? ' o PayPal' : '') + ', en dólares o quetzales. ¿Prefiere reunirse antes o pagar con factura? Use el formulario.')));
+      }
+    } else if (n < t[0].desde) {
+      res.innerHTML = ''; res.append(h('div', {}, 'Para menos de ' + t[0].desde + ' personas le conviene el ', h('a', { href: '#planes' }, 'plan individual'), ': cada persona compra el suyo.'));
+    } else {
+      document.querySelector('#instTramos tr[data-i="mas"]').classList.add('on');
+      res.innerHTML = ''; res.append(h('div', {}, 'Para ' + n.toLocaleString('en-US') + ' personas preparamos una ', h('b', {}, 'cotización especial'), '. Escríbanos con el formulario.'));
+    }
+  }
+  $('#instN').addEventListener('input', calcular);
+  Object.assign(ERR, { FALTA_INSTITUCION: 'Escriba el nombre de la institución.', FALTA_CONTACTO: 'Escriba su nombre.', USUARIOS_INVALIDO: 'Escriba cuántas personas participarían.', FALTA_OPCION: 'Elija qué desea hacer: reunión, contratar o información.' });
+  $('#instForm').addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const fb = $('#instFb'), q = document.querySelector('.quiere input:checked'), email = $('#instEmail').value.trim().toLowerCase();
+    const n = Math.floor(Number($('#instN').value));
+    let m = '';
+    if (!q) m = ERR.FALTA_OPCION;
+    else if ($('#instNom').value.trim().length < 2) m = ERR.FALTA_INSTITUCION;
+    else if ($('#instCon').value.trim().length < 2) m = ERR.FALTA_CONTACTO;
+    else if (!emailOk(email)) m = ERR.EMAIL_INVALIDO;
+    else if (!(n > 0)) m = ERR.USUARIOS_INVALIDO + ' (en la calculadora de la izquierda)';
+    if (m) { fb.className = 'fb bad'; fb.textContent = m; if (!(n > 0) && q) $('#instN').focus(); return; }
+    $('#instBtn').disabled = true; fb.className = 'fb'; fb.innerHTML = '<span class="spin"></span> Enviando…';
+    const r = await api('solicitudInstitucional', { quiere: q.value, institucion: $('#instNom').value, contacto: $('#instCon').value, cargo: $('#instCargo').value,
+      email, pais: $('#instPais').value, telefono: $('#instTel').value, usuarios: n, mensaje: $('#instMsg').value });
+    $('#instBtn').disabled = false;
+    if (!r.ok) { fb.className = 'fb bad'; fb.textContent = err(r.error); return; }
+    const f = $('#instForm'); f.innerHTML = '';
+    f.append(h('div', { class: 'done' }, h('div', { class: 'big' }, '✓'), h('h3', {}, '¡Gracias! Recibimos su solicitud'),
+      h('p', {}, r.siguiente), h('p', {}, 'Le enviamos una copia a ', h('b', {}, email), '. Su referencia es:'), h('div', { class: 'refcode' }, r.solicitudId)));
+  });
+
+
+  /* ---------- activar acceso con el código de la institución ---------- */
+  Object.assign(ERR, { CODIGO_INVALIDO: 'No encontramos ese código. Revíselo letra por letra, con el guion, tal como se lo compartió su institución.', CODIGO_INACTIVO: 'Este código está desactivado. Consulte con su institución.',
+    CODIGO_VENCIDO: 'El plazo para usar este código terminó. Consulte con su institución.', CODIGO_SIN_PLAZAS: 'Este código ya usó todas sus plazas. Pida a su institución que solicite más.' });
+  $('#canjeForm').addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const fb = $('#canjeFb'), cod = $('#canjeCod').value.trim().toUpperCase().replace(/\s+/g, ''), e1 = $('#canjeEmail').value.trim().toLowerCase(), e2 = $('#canjeEmail2').value.trim().toLowerCase();
+    let m = '';
+    if (!/^[A-Z0-9]{1,10}-[A-Z0-9]{8}$/.test(cod)) m = 'Escriba el código completo, con el guion (por ejemplo COLEGIO-AB23CD45).';
+    else if (!emailOk(e1)) m = ERR.EMAIL_INVALIDO;
+    else if (e1 !== e2) m = 'Los dos correos no coinciden.';
+    if (m) { fb.className = 'fb bad'; fb.textContent = m; return; }
+    $('#canjeBtn').disabled = true; fb.className = 'fb'; fb.innerHTML = '<span class="spin"></span> Activando…';
+    const r = await api('canjearCodigo', { codigo: cod, email: e1 });
+    $('#canjeBtn').disabled = false;
+    if (!r.ok) { fb.className = 'fb bad'; fb.textContent = err(r.error); return; }
+    const app = (CFG.APP_URL || 'app.html') + '?email=' + encodeURIComponent(r.email), f = $('#canjeForm'); f.innerHTML = '';
+    f.append(h('div', { class: 'done' }, h('div', { class: 'big' }, '✓'), h('h3', {}, r.yaActivado ? 'Su acceso ya estaba activo' : '¡Bienvenida, bienvenido!'),
+      h('p', {}, (r.yaActivado ? 'Este correo ya tenía su acceso por ' : 'Su acceso por ') + r.institucion + (r.yaActivado ? '.' : ' está activo. Le enviamos un correo de bienvenida a ') , r.yaActivado ? '' : h('b', {}, r.email)),
+      h('a', { class: 'btn gold', href: app, target: window.top !== window.self ? '_blank' : '_self' }, 'Entrar a mis fábulas')));
+  });
+  (function () { const c = new URLSearchParams(location.search).get('codigo'); if (c) { $('#canjeCod').value = c.toUpperCase(); setTimeout(() => { $('#activar').scrollIntoView({ block: 'start' }); $('#canjeEmail').focus({ preventScroll: true }); }, 300); } })();
+
   /* ---------- arranque ---------- */
   (async function () {
     if (!CFG.API_URL || /PEGAR_AQUI/.test(CFG.API_URL)) { $('#plans').innerHTML = '<p class="fb bad">Falta configurar la dirección del servidor en config.js.</p>'; return; }
@@ -696,7 +899,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
     $('#introPrecios').textContent = (r.recurrente ? 'Precios en dólares (USD) o en quetzales (GTQ): usted elige la moneda al pagar. ' : 'Precios en dólares estadounidenses (USD). ') +
       'Puede pagar con ' + [r.recurrente ? 'tarjeta o transferencia bancaria' : '', r.paypalClientId ? 'PayPal' : ''].filter(Boolean).join(' o ') + '. Su licencia se activa sola al confirmarse el pago.';
     if (!r.recurrente && !r.paypalClientId) $('#introPrecios').textContent = 'Precios en dólares estadounidenses (USD).';
-    renderPlanes();
+    renderPlanes(); renderInstituciones();
     if (r.muestra && JSON.stringify(r.muestra) !== JSON.stringify(MU)) montarMuestras(r.muestra);
     if (location.hash === '#comprar') { const p = r.planes.find(x => x.codigo === 'LIBRO'); if (p && p.aLaVenta) (r.paypalClientId || r.recurrente) ? elegir(p) : abrirSolicitud(p); }
     if (location.hash === '#renovar') { const p = r.planes.find(x => x.codigo === 'RENOVACION'); const el = document.getElementById('renovar'); if (el) el.scrollIntoView({ block: 'center' }); if (p && p.aLaVenta) (r.paypalClientId || r.recurrente) ? elegir(p) : abrirSolicitud(p); }
