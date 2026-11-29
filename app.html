@@ -327,6 +327,46 @@ dl.acct dt{font-weight:800;color:var(--muted)}dl.acct dd{margin:0;word-break:bre
 }
 /* ===== Páginas ilustradas ===== */
 .fwrap{display:flex;flex-direction:column;gap:12px}
+.demobar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 4px;padding:10px 14px;border-radius:14px;background:color-mix(in srgb,var(--dorado) 16%,var(--panel));border:1px solid color-mix(in srgb,var(--dorado) 45%,var(--panel));font-size:.92rem}
+.candado{text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;padding:28px 18px}
+.demobar a.btn,.candado a.btn{text-decoration:none}
+/* ======= RELIEVE 3D: íconos con volumen, textura de papel y dorado metálico ======= */
+.gcard{transition:transform .25s,box-shadow .25s}
+.gcard .gi{width:54px;height:54px;border-radius:16px;color:#fff!important;border:1.5px solid rgba(255,255,255,.55);
+ background:radial-gradient(circle at 32% 24%,rgba(255,255,255,.75),rgba(255,255,255,0) 42%),linear-gradient(150deg,color-mix(in srgb,var(--gc) 55%,#fff) 0%,var(--gc) 55%,color-mix(in srgb,var(--gc) 70%,#000) 100%);
+ box-shadow:inset 0 2px 1px rgba(255,255,255,.6),inset 0 -5px 9px rgba(0,0,0,.22),0 8px 14px -6px color-mix(in srgb,var(--gc) 70%,transparent),0 2px 3px rgba(0,0,0,.18)}
+.gcard .gi svg{width:30px;height:30px;filter:drop-shadow(0 1.5px 1px rgba(0,0,0,.35))}
+.gcard:hover{transform:translateY(-4px)}
+.xcard h4{display:flex;align-items:center;gap:10px}
+.xcard .xi{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:#fff;border:1px solid rgba(255,255,255,.5);
+ background:radial-gradient(circle at 32% 24%,rgba(255,255,255,.7),rgba(255,255,255,0) 45%),linear-gradient(150deg,color-mix(in srgb,var(--xc) 55%,#fff),var(--xc) 55%,color-mix(in srgb,var(--xc) 70%,#000));
+ box-shadow:inset 0 -3px 6px rgba(0,0,0,.2),0 5px 10px -5px color-mix(in srgb,var(--xc) 70%,transparent)}
+.xcard .xi svg{width:19px;height:19px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
+.xcard.m{--xc:var(--azul)}.xcard.q{--xc:var(--dorado)}.xcard.r{--xc:var(--lav-deep)}.xcard.a{--xc:var(--verde)}
+.stat b{background:linear-gradient(180deg,#E9C77A 0%,#C99A2E 45%,#8A6420 72%,#D9B058 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .28 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(1000px 500px at 100% 0,rgba(182,173,203,.16),transparent 60%);background-size:160px 160px,auto}}
+:root[data-theme="light"] body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .28 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(1000px 500px at 100% 0,rgba(182,173,203,.16),transparent 60%);background-size:160px 160px,auto}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) :is(.gcard,.story,.stat,.welcome){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .28 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(180deg,#fff,#FBFAFD);background-size:160px 160px,auto;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 14px 28px -20px rgba(40,50,80,.45),0 2px 4px -2px rgba(40,50,80,.15)}
+ :root:not([data-theme="dark"]) .xcard{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .28 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:160px 160px;box-shadow:0 10px 20px -18px rgba(40,50,80,.5)}}
+:root[data-theme="light"] :is(.gcard,.story,.stat){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .28 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(180deg,#fff,#FBFAFD);background-size:160px 160px,auto;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 14px 28px -20px rgba(40,50,80,.45),0 2px 4px -2px rgba(40,50,80,.15)}
+.gcard.cerrado{opacity:.92}.gcard.cerrado::after{content:"🔒";position:absolute;top:12px;right:12px;font-size:1rem}
+.gcard .muestra-ok{position:absolute;top:12px;right:12px;font:800 .72rem var(--body);color:#fff;background:var(--verde);border-radius:20px;padding:3px 9px}
+@media (prefers-reduced-motion:reduce){.gcard{transition:none}.gcard:hover{transform:none}}
+
+.candado .cand-ico{font-size:2.2rem}.candado .row{justify-content:center}
+/* 🔊 escuchar la fábula (voz del dispositivo) */
+.lector{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:8px 10px}
+.lector .lbtn{display:inline-flex;align-items:center;gap:8px;font:800 .95rem var(--body);border:0;border-radius:30px;padding:9px 16px;cursor:pointer;background:var(--azul);color:#fff}
+.lector .lbtn.sec{background:transparent;color:var(--ink);border:1.5px solid var(--line);padding:7px 12px}
+.lector .lbtn .ico{font-size:1.2rem;line-height:1}
+.lector select{font:700 .85rem var(--body);border:1.5px solid var(--line);border-radius:20px;padding:6px 10px;background:var(--paper);color:var(--ink)}
+.lector .lnota{font-size:.8rem;color:var(--muted);flex-basis:100%}
+.lector[data-on="1"] .lbtn.main{background:var(--dorado);color:#2A1E08}
+@keyframes onda{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
+.lector .ondas{display:none;gap:2px;align-items:center;height:16px}.lector[data-on="1"] .ondas{display:inline-flex}
+.lector .ondas i{width:3px;height:16px;background:currentColor;border-radius:2px;animation:onda .9s ease-in-out infinite}
+.lector .ondas i:nth-child(2){animation-delay:.15s}.lector .ondas i:nth-child(3){animation-delay:.3s}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .lector .lbtn{color:#10202E}}
 .vtoggle{display:inline-flex;align-self:flex-start;border:1.5px solid var(--line);border-radius:30px;padding:3px;background:var(--panel);gap:2px}
 .vt{font:800 .86rem var(--body);border:0;background:none;color:var(--muted);padding:7px 14px;border-radius:30px;cursor:pointer}
 .vt[aria-pressed="true"]{background:var(--azul);color:#fff}
@@ -664,6 +704,10 @@ const LS = {
 };
 const K_DEV = 'mielsy365.device', K_SES = 'mielsy365.session', K_MAIL = 'mielsy365.email';
 const S = { token: null, dev: null, cuenta: null };
+/* Modo muestra (app.html?demo): sin compra, todas las secciones y juegos; solo los días de muestra completos */
+const DEMO = /[?&]demo(=|&|$)/.test(location.search);
+const DEMO_F = {};
+const DEMO_JUEGOS = ['respira', 'ordena', 'diario', 'memoria']; // juegos abiertos en la muestra; los demás muestran candado
 (function () {
   let d = LS.get(K_DEV);
   if (!d || !/^[a-zA-Z0-9_-]{16,64}$/.test(d)) {
@@ -684,18 +728,25 @@ const MSG = {
   DEMASIADOS_INTENTOS: 'Demasiados intentos seguidos. Espere unos minutos y vuelva a probar.',
   CODIGO_INCORRECTO: 'El código no coincide. Use el del correo más reciente.',
   CODIGO_VENCIDO: 'El código venció o ya se usó. Pida uno nuevo.',
-  SIN_LICENCIA: 'Este correo no tiene una licencia activa. Si acaba de comprar, espere un minuto y vuelva a intentarlo.',
+  SIN_LICENCIA: 'Este correo no tiene una licencia activa. Si acaba de comprar, espere un minuto y vuelva a intentarlo. Si tiene un código de su institución, actívelo primero en la tienda.',
   TICKET_VENCIDO: 'Pasó demasiado tiempo. Vuelva a pedir un código.',
   SIN_LIBERACIONES: 'Ya usó los cambios de dispositivo de este mes. Escríbanos y lo resolvemos.',
   DATOS_INVALIDOS: 'Faltan datos. Recargue la página e inténtelo de nuevo.',
   LIMITE_DIARIO: 'Llegó al máximo de fábulas distintas por día de su licencia. Mañana podrá seguir leyendo; las que ya abrió hoy siguen disponibles.',
   SIN_ACCESO_LIBRO: 'Su licencia no incluye el libro.',
+  MODO_MUESTRA: 'En la muestra gratuita esta función no se guarda. Con el libro completo queda guardada en su cuenta.',
+  SOLO_LIBRO: 'Esta fábula está en el libro completo.',
   RED: 'No hay conexión con el servidor. Revise su internet e inténtelo de nuevo.',
   ERROR_INTERNO: 'El servidor tuvo un problema. Inténtelo de nuevo en un momento.'
 };
 const msg = c => MSG[c] || MSG.ERROR_INTERNO;
 
 async function api(action, data = {}, auth = true) {
+  if (DEMO && auth) {
+    if (action === 'pagina') return api('muestraPagina', data, false);
+    if (action === 'buscar') return { ok: true, dias: [] };
+    return { ok: false, error: 'MODO_MUESTRA' };
+  }
   const body = Object.assign({ action }, data);
   if (auth) { body.token = S.token; body.deviceId = S.dev; }
   let r;
@@ -710,6 +761,7 @@ async function api(action, data = {}, auth = true) {
 /* ---------- contenido ---------- */
 const FULL = new Map();
 function full(d) {
+  if (DEMO && !DEMO_F[d]) return Promise.reject(Object.assign(new Error('SOLO_LIBRO'), { code: 'SOLO_LIBRO' }));
   if (!FULL.has(d)) {
     FULL.set(d, api('fabula', { d }).then(r => {
       if (!r.ok) { FULL.delete(d); throw Object.assign(new Error(r.error), { code: r.error }); }
@@ -722,7 +774,20 @@ function withFull(el, d, cb) {
   const ph = h('div', { class: 'loading', role: 'status' }, h('span', { class: 'spin' }), 'Abriendo la fábula…');
   el.append(ph);
   full(d).then(f => { if (!ph.isConnected) return; ph.remove(); cb(f); })
-    .catch(e => { if (!ph.isConnected) return; ph.className = 'card warn'; ph.textContent = msg(e.code || 'RED'); });
+    .catch(e => { if (!ph.isConnected) return;
+      if (e.code === 'SOLO_LIBRO') { ph.replaceWith(candado(d)); return; }
+      ph.className = 'card warn'; ph.textContent = msg(e.code || 'RED'); });
+}
+function tiendaUrl(hash) { return (CFG.TIENDA_URL || 'index.html').split('#')[0] + (hash || '#planes'); }
+function candado(d) {
+  const dias = Object.keys(DEMO_F).map(Number).sort((a, b) => a - b);
+  return h('div', { class: 'card candado' },
+    h('div', { class: 'cand-ico', 'aria-hidden': 'true' }, '🔒'),
+    h('h3', {}, `El día ${d} está en el libro completo`),
+    h('p', {}, 'En esta muestra gratuita puede leer completas las fábulas de los días ' + dias.join(' y ') + ', y probar todos los juegos para todas las edades.'),
+    h('div', { class: 'row' },
+      h('a', { class: 'btn gold', href: tiendaUrl('#planes') }, 'Ver planes · desde US$12'),
+      dias.length ? h('button', { class: 'btn ghost', type: 'button', onclick: () => { try { window.__irDia && window.__irDia(dias[0]); } catch (e) {} } }, 'Leer el día ' + dias[0]) : null));
 }
 const SRV = { q: '', dias: null, t: null };
 function srvHit(q, d, rerender) {
@@ -866,7 +931,8 @@ function pantallaCorreo(aviso) {
   };
   gateCard(h('h1', { class: 'gh' }, 'Entrar a mis fábulas'),
     h('p', { class: 'note' }, 'Sin contraseñas: le enviaremos un código de un solo uso a su correo.'), form,
-    h('p', { class: 'note center' }, '¿Aún no tiene el libro? ', h('a', { href: CFG.TIENDA_URL || './' }, 'Ir a la tienda')));
+    h('p', { class: 'note center' }, '¿Aún no tiene el libro? ', h('a', { href: CFG.TIENDA_URL || './' }, 'Ir a la tienda')),
+    h('p', { class: 'note center' }, '¿Su institución le dio un código? ', h('a', { href: tiendaUrl('#activar') }, 'Actívelo aquí')));
   em.focus();
 }
 function pantallaCodigo(email) {
@@ -940,7 +1006,28 @@ async function entrar(token, cuenta) {
   document.getElementById('acctMail').textContent = cuenta.email;
   if (!APP_ON) { APP_ON = true; startApp(Cloud.doc); } else location.reload();
 }
+async function entrarDemo() {
+  pantallaCargando('Abriendo la muestra del libro…');
+  const r = await api('demo', {}, false);
+  if (!r.ok) { gateCard(h('p', { class: 'fb bad' }, msg(r.error)), h('button', { class: 'btn', onclick: () => location.reload() }, 'Reintentar')); return; }
+  Object.assign(PAGS, r.paginas || {});
+  VISTA = r.vistaInicial || 'pagina';
+  Object.keys(r.fabulas || {}).forEach(d => { DEMO_F[+d] = r.fabulas[d]; FULL.set(+d, Promise.resolve(r.fabulas[d])); });
+  DATA.F = r.indice.map(([d, b, t, rr, ar, hq, ns]) => ({ d, b, t, r: rr, a: ar ? [['Aroma sugerido', ar]] : [], hq: !!hq, ns }));
+  S.cuenta = { email: '', licencia: 'MUESTRA', incluye: ['libro'] };
+  Cloud.doc = { profiles: [], current: null };
+  Cloud.changed = function () {}; Cloud.push = async function () {}; Cloud.saveLocal = function () {};
+  gate().hidden = true; document.getElementById('appWrap').hidden = false;
+  document.getElementById('acctMail').textContent = 'Muestra gratuita';
+  const wrap = document.getElementById('appWrap');
+  wrap.prepend(h('div', { class: 'demobar', role: 'note' },
+    h('span', {}, h('b', {}, 'Muestra gratuita: '), 'recorra el libro y conozca los 13 juegos (los marcados «Pruébalo» se pueden jugar). Las fábulas de los días ' + Object.keys(DEMO_F).join(' y ') + ' están completas; su progreso no se guarda.'),
+    h('a', { class: 'btn gold small', href: tiendaUrl('#planes') }, 'Comprar el libro')));
+  Cloud.status('Muestra: no se guarda', 'off');
+  APP_ON = true; startApp(Cloud.doc);
+}
 async function arrancar() {
+  if (DEMO) return entrarDemo();
   if (!CFG.API_URL || /PEGAR_AQUI/.test(CFG.API_URL)) { gateCard(h('p', { class: 'fb bad' }, 'Falta configurar la dirección del servidor en config.js.')); return; }
   const t = LS.get(K_SES);
   if (!t) return pantallaCorreo();
@@ -954,6 +1041,14 @@ async function arrancar() {
 /* ---------- mi cuenta ---------- */
 async function abrirCuenta() {
   const root = document.getElementById('modalRoot'); root.innerHTML = '';
+  if (DEMO) {
+    const close = () => { root.innerHTML = ''; };
+    const m = h('div', { class: 'modal', onclick: e => { if (e.target === m) close(); } }, h('div', { class: 'sheet', role: 'dialog', 'aria-modal': 'true' },
+      h('div', { class: 'stagehead' }, h('h2', {}, 'Muestra gratuita'), h('button', { class: 'btn ghost small', onclick: close }, 'Cerrar')),
+      h('p', {}, 'Está usando la muestra del libro. Con su compra tendrá las 365 fábulas, su diario y su progreso guardados en la nube, en hasta 3 dispositivos.'),
+      h('div', { class: 'row' }, h('a', { class: 'btn gold', href: tiendaUrl('#planes') }, 'Ver planes'))));
+    root.append(m); return;
+  }
   const close = () => { root.innerHTML = ''; };
   const devs = h('div', { class: 'plist' }, h('div', { class: 'loading' }, h('span', { class: 'spin' }), 'Cargando dispositivos…'));
   const c = S.cuenta || {};
@@ -1107,15 +1202,53 @@ document.getElementById('whoBtn').onclick=openProfiles;
 
 /* ---------- fable rendering ---------- */
 function dayOfYear(){const n=new Date(),s=new Date(n.getFullYear(),0,0);return Math.min(365,Math.max(1,Math.floor((n-s)/864e5)));}
-function fableView(f,opts={}){if(opts.compact||!PAGS[f.d])return fableTexto(f,opts);const box=h('div',{class:'fwrap'});const draw=()=>{box.innerHTML='';box.append(selectorVista(draw),VISTA==='pagina'?libroView(f.d,`Día ${f.d}. ${f.t}`):fableTexto(f,opts));};draw();return box;}
+/* ---------- 🔊 escuchar la fábula con la voz del dispositivo ---------- */
+const Voz=(()=>{const ss=window.speechSynthesis;const ok=!!(ss&&window.SpeechSynthesisUtterance);let voces=[],cola=[],activo=null,pausado=false;
+ const cargar=()=>{try{voces=ss.getVoices().filter(v=>/^es/i.test(v.lang));}catch(e){voces=[];}};if(ok){cargar();ss.onvoiceschanged=cargar;}
+ // Preferir voces naturales en español latinoamericano
+ const puntos=v=>{let n=0;const nm=v.name.toLowerCase();if(/natural|neural|online|premium|enhanced|google/.test(nm))n+=4;if(/es-(mx|us|419|gt|co|ar|cl|pe)/i.test(v.lang))n+=3;else if(/es-es/i.test(v.lang))n+=1;if(/paulina|m[oó]nica|dalia|sabina|elena|camila|helena|lupe|valentina/.test(nm))n+=2;if(!v.localService)n+=1;return n;};
+ const pref=()=>{try{return (Cloud.doc&&Cloud.doc.voz)||{};}catch(e){return{};}};
+ const guardar=o=>{try{if(Cloud.doc){Cloud.doc.voz=Object.assign(pref(),o);Cloud.changed();}}catch(e){}};
+ const elegida=()=>{const n=pref().nombre;return voces.find(v=>v.name===n)||voces.slice().sort((a,b)=>puntos(b)-puntos(a))[0]||null;};
+ // Trozos cortos: Chrome corta las lecturas largas
+ const trozos=txt=>{const out=[];String(txt).replace(/\s+/g,' ').split(/(?<=[.!?…])\s+/).forEach(f=>{f=f.trim();if(!f)return;while(f.length>220){let i=f.lastIndexOf(',',220);if(i<80)i=f.lastIndexOf(' ',220);out.push(f.slice(0,i+1));f=f.slice(i+1).trim();}out.push(f);});return out;};
+ function parar(){cola=[];pausado=false;if(ok)ss.cancel();if(activo){activo.fin();activo=null;}}
+ function siguiente(){if(!cola.length){const a=activo;activo=null;if(a)a.fin(true);return;}const t=cola.shift();const u=new SpeechSynthesisUtterance(t);const v=elegida();if(v){u.voice=v;u.lang=v.lang;}else u.lang='es-MX';u.rate=pref().vel||0.95;u.pitch=1;u.onend=()=>{if(activo&&!pausado)siguiente();};u.onerror=e=>{if(e.error!=='interrupted'&&e.error!=='canceled'&&activo)siguiente();};ss.speak(u);}
+ function leer(textos,ctl){parar();activo=ctl;cola=textos.flatMap(trozos);siguiente();}
+ function pausa(){if(!ok||!activo)return;if(pausado){pausado=false;ss.resume();}else{pausado=true;ss.pause();}return pausado;}
+ window.addEventListener('pagehide',parar);
+ return{ok,leer,parar,pausa,voces:()=>voces,elegida,guardar,pref,ocupado:()=>!!activo};})();
+function lectorVoz(f){const box=h('div',{class:'lector','data-on':'0'});
+ if(!Voz.ok){box.append(h('span',{class:'lnota'},'🔇 Este navegador no puede leer en voz alta. Pruebe con Chrome o con su teléfono.'));return box;}
+ const ondas=h('span',{class:'ondas','aria-hidden':'true'},h('i'),h('i'),h('i'));
+ const main=h('button',{class:'lbtn main',type:'button','aria-label':`Escuchar la fábula del día ${f.d}`},h('span',{class:'ico','aria-hidden':'true'},'🔊'),h('span',{class:'lbl'},'Escuchar'),ondas);
+ const pausaB=h('button',{class:'lbtn sec',type:'button',hidden:true},'⏸ Pausa');
+ const vel=h('select',{'aria-label':'Velocidad de lectura'});[['0.8','Lenta'],['0.95','Normal'],['1.1','Rápida']].forEach(([v,t])=>vel.append(h('option',{value:v},t)));vel.value=String(Voz.pref().vel||0.95);
+ vel.onchange=()=>{Voz.guardar({vel:+vel.value});if(Voz.ocupado())empezar();};
+ const vozSel=h('select',{'aria-label':'Voz'});
+ const llenar=()=>{vozSel.innerHTML='';const vs=Voz.voces();const e=Voz.elegida();vs.forEach(v=>vozSel.append(h('option',{value:v.name},v.name.replace(/Microsoft |Google /,'').replace(/ \(.*\)/,'')+' · '+v.lang)));if(e)vozSel.value=e.name;vozSel.hidden=vs.length<2;};
+ llenar();setTimeout(llenar,700);vozSel.onchange=()=>{Voz.guardar({nombre:vozSel.value});if(Voz.ocupado())empezar();};
+ const lbl=main.querySelector('.lbl');
+ const estado=on=>{box.dataset.on=on?'1':'0';lbl.textContent=on?'Detener':'Escuchar';main.querySelector('.ico').textContent=on?'⏹':'🔊';pausaB.hidden=!on;pausaB.textContent='⏸ Pausa';};
+ const textos=()=>[`Día ${f.d}. ${f.t}.`,...f.s,...(f.m?['Mensaje MIELSY.',...f.m.split('\n')]:[])];
+ function empezar(){estado(true);Voz.leer(textos(),{fin:(completo)=>{estado(false);if(completo)try{markRead(f.d);}catch(e){}}});}
+ main.onclick=()=>{if(box.dataset.on==='1'){Voz.parar();estado(false);}else empezar();};
+ pausaB.onclick=()=>{const p=Voz.pausa();pausaB.textContent=p?'▶ Seguir':'⏸ Pausa';};
+ box.append(main,pausaB,vel,vozSel,h('span',{class:'lnota'},'Lectura con la voz de su dispositivo.'));return box;}
+function fableView(f,opts={}){if(opts.compact)return fableTexto(f,opts);const box=h('div',{class:'fwrap'});const pl=lectorVoz(f);if(!PAGS[f.d]){box.append(pl,fableTexto(f,opts));return box;}const draw=()=>{box.innerHTML='';box.append(selectorVista(draw),pl,VISTA==='pagina'?libroView(f.d,`Día ${f.d}. ${f.t}`):fableTexto(f,opts));};draw();return box;}
+const XI={m:'<svg viewBox="0 0 28 28"><path d="M14 3c5 4 8 8 8 12a8 8 0 0 1-16 0c0-4 3-8 8-12z" fill="currentColor"/></svg>',
+ q:'<svg viewBox="0 0 28 28"><path d="M10 10a4 4 0 1 1 6 3.5c-1.4.8-2 1.6-2 3.2" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="14" cy="22" r="1.8" fill="currentColor"/></svg>',
+ r:'<svg viewBox="0 0 28 28"><path d="M6 22 20 8l3 3L9 25H6z" fill="currentColor"/><path d="M5 5h8" stroke="currentColor" stroke-width="2.4"/></svg>',
+ a:'<svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="5" fill="currentColor"/><circle cx="14" cy="14" r="10" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3"/></svg>'};
+const xh=(k,t)=>h('h4',{},h('span',{class:'xi','aria-hidden':'true',html:XI[k]}),t);
 function fableTexto(f,{compact=false}={}){const dm=dimOf(f);const p=cur();
  const story=h('article',{class:'story',style:`--dc:${dm.c}`},h('div',{class:'row',style:'justify-content:space-between'},h('span',{class:'day'},`Día ${f.d}`),h('span',{class:'dimtag',style:`--dc:${dm.c}`},`Bloque ${roman(f.b)} · D${f.b}. ${dm.n}`)),h('h2',{},f.t),
   h('div',{class:'txt'},...(compact?f.s.slice(0,3):f.s).map(t=>h('p',{},t)),compact&&f.s.length>3?h('p',{class:'note'},'…'):null));
  const ex=h('div',{class:'exp'});
- if(f.m)ex.append(h('div',{class:'xcard m'},h('h4',{},'Mensaje MIELSY'),...f.m.split('\n').map(t=>h('p',{},t))));
- if(f.q)ex.append(h('div',{class:'xcard q'},h('h4',{},'Pregunta socrática'),h('p',{},f.q)));
- if(f.r)ex.append(h('div',{class:'xcard r'},h('h4',{},'Reescritura narrativa'),h('p',{class:'phrase'},f.r)));
- if(f.a&&f.a.length)ex.append(h('div',{class:'xcard a'},h('h4',{},'Anclaje sensorial MIELSY'),h('dl',{},...f.a.flatMap(([k,v])=>[h('dt',{},k),h('dd',{},v)]))));
+ if(f.m)ex.append(h('div',{class:'xcard m'},xh('m','Mensaje MIELSY'),...f.m.split('\n').map(t=>h('p',{},t))));
+ if(f.q)ex.append(h('div',{class:'xcard q'},xh('q','Pregunta socrática'),h('p',{},f.q)));
+ if(f.r)ex.append(h('div',{class:'xcard r'},xh('r','Reescritura narrativa'),h('p',{class:'phrase'},f.r)));
+ if(f.a&&f.a.length)ex.append(h('div',{class:'xcard a'},xh('a','Anclaje sensorial MIELSY'),h('dl',{},...f.a.flatMap(([k,v])=>[h('dt',{},k),h('dd',{},v)]))));
  if(f.wm)story.append(h('p',{class:'lic'},'Copia licenciada a '+f.wm));return h('div',{class:'fable'},story,ex);}
 const roman=n=>['','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII'][n];
 function actions(f,after){const p=cur();const done=p&&p.read[f.d];
@@ -1135,7 +1268,7 @@ function anchorPractice(f,box){box.innerHTML='';let t=60,iv=null,phase=0;const t
  box.append(h('div',{class:'card'},h('h3',{},'Anclaje guiado'),h('p',{},'Siga la respiración del círculo: inhale mientras crece y exhale mientras se reduce, 4 tiempos cada fase.'),h('div',{class:'breathe'},c,tm),cierre?h('p',{class:'phrase',style:'font-family:var(--display);font-style:italic;font-size:1.3rem'},cierre[1]):null,h('div',{class:'row'},go)));}
 
 /* ---------- HOY ---------- */
-function renderHoy(){const el=document.getElementById('hoy');el.innerHTML='';const p=cur();const f0=byDay[dayOfYear()]||F[0];
+function renderHoy(){const el=document.getElementById('hoy');el.innerHTML='';const p=cur();const f0=(DEMO&&byDay[Object.keys(DEMO_F)[0]])||byDay[dayOfYear()]||F[0];
  if(!p)el.append(h('div',{class:'welcome'},h('img',{src:LOGO,alt:''}),h('div',{},h('h2',{},'Bienvenida al viaje de las 365 fábulas'),h('p',{},'Cree un participante para guardar sus fábulas leídas, sus reflexiones, sus sellos y sus juegos. Cada persona de la familia o del grupo puede tener el suyo.')),h('button',{class:'btn gold',onclick:openProfiles},'Crear participante')));
  else{const n=Object.keys(p.read).length;el.append(h('div',{class:'stats'},stat(n,'fábulas leídas de 365'),stat(p.stars||0,'estrellas'),stat(streak(p),'días seguidos'),stat(DIMS.filter((d,i)=>F.filter(x=>x.b===i+1).every(x=>p.read[x.d])).length,'sellos de dimensión')));}
  el.append(h('div',{class:'leaf-rule'},`Fábula del día ${f0.d}`));withFull(el,f0.d,f=>el.append(fableView(f),actions(f,renderHoy)));}
@@ -1187,8 +1320,15 @@ const GAMES=[
 let ageSel=null;
 function renderJuegos(){const p=cur();if(!ageSel)ageSel=p&&p.age&&p.age!=='todos'?p.age:'ninos';
  const ag=document.getElementById('ages');ag.innerHTML='';[['ninos','Niños'],['teens','Adolescentes'],['adultos','Adultos'],['todos','Toda la familia']].forEach(([k,t])=>{const b=h('button',{class:'age','aria-pressed':k===ageSel},t);b.onclick=()=>{ageSel=k;renderJuegos();};ag.append(b);});
- const g=document.getElementById('gameGrid');g.innerHTML='';GAMES.filter(x=>x.ages.includes(ageSel)).forEach(x=>{const best=p&&p.scores[x.id+':'+ageSel];const c=h('button',{class:'gcard',style:`--gc:${x.c}`},h('span',{class:'gi',style:`color:${x.c}`,html:ICON[x.id]}),h('b',{},x.n),h('span',{},x.d),best!=null?h('span',{class:'best'},'Mejor resultado: '+best):null);c.onclick=()=>openGame(x);g.append(c);});}
+ const g=document.getElementById('gameGrid');g.innerHTML='';GAMES.filter(x=>x.ages.includes(ageSel)).forEach(x=>{const best=p&&p.scores[x.id+':'+ageSel];const cerrado=DEMO&&!DEMO_JUEGOS.includes(x.id);const c=h('button',Object.assign({class:'gcard'+(cerrado?' cerrado':''),style:`--gc:${x.c}`},cerrado?{'aria-label':x.n+' (disponible en el libro completo)'}:{}),h('span',{class:'gi',style:`color:${x.c}`,html:ICON[x.id]}),h('b',{},x.n),h('span',{},x.d),best!=null?h('span',{class:'best'},'Mejor resultado: '+best):null,DEMO&&!cerrado?h('span',{class:'muestra-ok'},'Pruébalo'):null);c.onclick=()=>openGame(x);g.append(c);});}
 function openGame(x){document.getElementById('gameHome').hidden=true;const st=document.getElementById('gameStage');st.hidden=false;st.innerHTML='';
+ if(DEMO&&!DEMO_JUEGOS.includes(x.id)){const back0=h('button',{class:'btn ghost small'},'← Volver a los juegos');back0.onclick=()=>{st.hidden=true;st.innerHTML='';document.getElementById('gameHome').hidden=false;renderJuegos();};
+  const abiertos=GAMES.filter(g=>DEMO_JUEGOS.includes(g.id)).map(g=>'«'+g.n+'»').join(' y ');
+  st.append(h('div',{class:'stagehead'},h('div',{},h('div',{class:'eyebrow'},AGES[ageSel]),h('h2',{},x.n)),back0),
+   h('div',{class:'card candado'},h('div',{class:'gi-big',style:`--gc:${x.c}`},h('span',{class:'gcard',style:'border:0;background:none;box-shadow:none;padding:0'},h('span',{class:'gi',html:ICON[x.id]}))),
+    h('h3',{},'Este juego está en el libro completo'),h('p',{},x.d),h('p',{class:'note'},'En la muestra puede jugar '+abiertos+'.'),
+    h('div',{class:'row'},h('a',{class:'btn gold',href:tiendaUrl('#planes')},'Ver planes · desde US$12'),back0.cloneNode(true))));
+  st.querySelector('.candado .row button').onclick=back0.onclick;st.scrollIntoView({behavior:'smooth',block:'start'});return;}
  const back=h('button',{class:'btn ghost small'},'← Volver a los juegos');back.onclick=()=>{st.hidden=true;st.innerHTML='';document.getElementById('gameHome').hidden=false;renderJuegos();};
  const body=h('div',{class:'stage'});st.append(h('div',{class:'stagehead'},h('div',{},h('div',{class:'eyebrow'},AGES[ageSel]),h('h2',{},x.n)),back),body);
  (G[x.id])(body,ageSel,x.id+':'+ageSel);st.scrollIntoView({behavior:'smooth',block:'start'});}
@@ -1220,12 +1360,12 @@ G.memoria=(el,age,key)=>{const k=age==='ninos'?6:8;const ds=sample(DIMS.map((d,i
  el.append(info,grid);};
 
 /* dimension quiz */
-G.dimension=(el,age,key)=>{const n=age==='ninos'?6:10,opt=age==='ninos'?3:5;const qs=sample(F.filter(f=>f.r),n).map(f=>{const others=sample(DIMS.map((d,i)=>i+1).filter(i=>i!==f.b),opt-1);const opts=shuffle([f.b,...others]);return{q:`«${f.t}». ${f.r}`,opts:opts.map(i=>`D${i}. ${DIMS[i-1].n}`),ans:opts.indexOf(f.b),why:`Es la fábula del día ${f.d}, del bloque de la Dimensión ${DIMS[f.b-1].n}: ${DIMS[f.b-1].desc}`,kind:'Fábula'};});
+G.dimension=(el,age,key)=>{const n=age==='ninos'?6:10,opt=age==='ninos'?3:5;const qs=sample(F.filter(f=>f.r||DEMO),n).map(f=>{const others=sample(DIMS.map((d,i)=>i+1).filter(i=>i!==f.b),opt-1);const opts=shuffle([f.b,...others]);return{q:`«${f.t}».`+(f.r?` ${f.r}`:''),opts:opts.map(i=>`D${i}. ${DIMS[i-1].n}`),ans:opts.indexOf(f.b),why:`Es la fábula del día ${f.d}, del bloque de la Dimensión ${DIMS[f.b-1].n}: ${DIMS[f.b-1].desc}`,kind:'Fábula'};});
  quizWithEnd(el,qs,key);};
 function quizWithEnd(el,qs,key){const box=h('div');el.append(box);mountQuiz(box,qs,null);const obs=new MutationObserver(()=>{const t=box.querySelector('.progress span:last-child');const pr=box.querySelector('.progress span:first-child');if(t&&pr&&pr.textContent.includes(`${qs.length} de ${qs.length}`)&&box.querySelector('.choice:disabled')){const sc=+t.textContent.replace(/\D/g,'');if(!box.dataset.done){box.dataset.done=1;setScore(key,sc+' / '+qs.length);addStars(Math.max(1,Math.round(sc/qs.length*3)),'cuestionario');}}});obs.observe(box,{subtree:true,childList:true,attributes:true});}
 
 /* ordena */
-G.ordena=(el,age,key)=>{const k=age==='ninos'?3:5;const pool=F.filter(f=>f.ns>=k+1);withFull(el,rnd(pool).d,f=>{const L=f.s.length;const idx=[0];for(let i=1;i<k-1;i++)idx.push(Math.round(i*(L-1)/(k-1)));idx.push(L-1);const parts=[...new Set(idx)].map(i=>f.s[i]);let got=[];
+G.ordena=(el,age,key)=>{const k=age==='ninos'?3:5;const pool0=F.filter(f=>f.ns>=k+1);const pool=pool0.length?pool0:F.filter(f=>f.ns>=3);withFull(el,rnd(pool).d,f=>{const L=f.s.length;const idx=[0];for(let i=1;i<k-1;i++)idx.push(Math.round(i*(L-1)/(k-1)));idx.push(L-1);const parts=[...new Set(idx)].map(i=>f.s[i]);let got=[];
  const box=h('div',{class:'orderbox'}),line=h('ol',{class:'orderline',style:'font-weight:500'}),fb=h('div',{class:'fb','aria-live':'polite'});
  shuffle(parts.map((t,i)=>[t,i])).forEach(([t,i])=>{const b=h('button',{class:'ob'},h('span',{class:'k'},'·'),h('span',{},t));b.onclick=()=>{if(b.disabled)return;if(i!==got.length){fb.className='fb bad';fb.textContent='Ese pedazo no va todavía. Piensa: ¿qué pasa primero?';b.classList.add('no');setTimeout(()=>b.classList.remove('no'),600);return;}got.push(i);b.disabled=true;b.style.opacity=.45;line.append(h('li',{},t));fb.textContent='';if(got.length===parts.length){fb.className='fb ok';fb.textContent=`¡Historia ordenada! Es «${f.t}», día ${f.d}.`;setScore(key,'completado');addStars(2,'historia ordenada');}};box.append(b);});
  el.append(h('p',{class:'intro'},`Pulsa los pedazos de la fábula en el orden correcto (${parts.length} pedazos).`),box,h('h3',{},'Tu historia'),line,fb,h('div',{class:'row'},h('button',{class:'btn ghost',onclick:()=>{el.innerHTML='';G.ordena(el,age,key);}},'Otra fábula')));});};
@@ -1235,7 +1375,7 @@ G.sopa=(el,age,key)=>{const W=DATA.WS[age==='ninos'?'ninos':'teens'];const box=h
  const obs=new MutationObserver(()=>{if(box.querySelectorAll('.ws-list li.done').length===W.list.length&&!box.dataset.done){box.dataset.done=1;setScore(key,'completada');addStars(3,'sopa de letras');}});obs.observe(box,{subtree:true,attributes:true,attributeFilter:['class']});};
 
 /* une */
-G.une=(el,age,key)=>{const k=age==='adultos'?6:4;const fs=sample(F.filter(f=>f.r&&f.r.length<120),k);let pick=null,ok=0,err=0;const L=h('div',{class:'mcol'}),R=h('div',{class:'mcol'}),fb=h('div',{class:'fb'});
+G.une=(el,age,key)=>{let k=age==='adultos'?6:4;const fs=sample(F.filter(f=>f.r&&f.r.length<120),k);k=fs.length;let pick=null,ok=0,err=0;const L=h('div',{class:'mcol'}),R=h('div',{class:'mcol'}),fb=h('div',{class:'fb'});
  fs.forEach(f=>{const b=h('button',{class:'mi'},f.t);b.dataset.d=f.d;b.onclick=()=>{if(b.classList.contains('ok'))return;[...L.children].forEach(x=>x.classList.remove('sel'));b.classList.add('sel');pick=b;};L.append(b);});
  shuffle(fs).forEach(f=>{const b=h('button',{class:'mi phr'},f.r);b.onclick=()=>{if(!pick||b.classList.contains('ok'))return;if(+pick.dataset.d===f.d){b.classList.add('ok');pick.classList.add('ok');pick.classList.remove('sel');pick=null;ok++;if(ok===k){const sc=Math.max(0,10-err*2);setScore(key,sc+' / 10');addStars(2,'parejas unidas');fb.className='fb ok';fb.textContent='¡Todas unidas! Cada reescritura es una nueva forma de contarse la propia historia.';}}else{err++;b.classList.add('no');setTimeout(()=>b.classList.remove('no'),600);}};R.append(b);});
  el.append(h('p',{class:'intro'},'Pulsa un título y luego la frase de reescritura que le corresponde.'),h('div',{class:'match'},L,R),fb);};
@@ -1245,9 +1385,9 @@ G.cruci=(el,age,key)=>{const box=h('div');el.append(h('p',{class:'intro'},'Escri
 
 /* trivia */
 G.trivia=(el,age,key)=>{const withR=F.filter(f=>f.r);const Q=[];
- sample(withR,4).forEach(f=>{const o=shuffle([f,...sample(withR.filter(x=>x.d!==f.d),3)]);Q.push({q:`¿Cuál es la frase de reescritura de «${f.t}»?`,opts:o.map(x=>x.r),ans:o.indexOf(f),why:`Día ${f.d}.`,kind:'Nivel 1 · Semilla'});});
- sample(F,3).forEach(f=>{const o=shuffle([f.b,...sample(DIMS.map((d,i)=>i+1).filter(i=>i!==f.b),3)]);Q.push({q:`«${f.t}» pertenece al bloque de la dimensión…`,opts:o.map(i=>DIMS[i-1].n),ans:o.indexOf(f.b),why:`Es la fábula del día ${f.d}.`,kind:'Nivel 2 · Brote'});});
- sample(F.filter(f=>f.a&&f.a.find(x=>/Aroma/.test(x[0]))),3).forEach(f=>{const ar=f.a.find(x=>/Aroma/.test(x[0]))[1];const others=sample(F.filter(x=>x.d!==f.d&&x.a&&x.a.find(y=>/Aroma/.test(y[0]))),3).map(x=>x.a.find(y=>/Aroma/.test(y[0]))[1]);const o=shuffle([ar,...others]);Q.push({q:`¿Qué aroma sugiere el anclaje sensorial de «${f.t}»?`,opts:o,ans:o.indexOf(ar),why:`Día ${f.d}. Los aromas son sugerencias opcionales.`,kind:'Nivel 3 · Árbol'});});
+ (withR.length>=4?sample(withR,4):[]).forEach(f=>{const o=shuffle([f,...sample(withR.filter(x=>x.d!==f.d),3)]);Q.push({q:`¿Cuál es la frase de reescritura de «${f.t}»?`,opts:o.map(x=>x.r),ans:o.indexOf(f),why:`Día ${f.d}.`,kind:'Nivel 1 · Semilla'});});
+ sample(F,withR.length>=4?3:7).forEach(f=>{const o=shuffle([f.b,...sample(DIMS.map((d,i)=>i+1).filter(i=>i!==f.b),3)]);Q.push({q:`«${f.t}» pertenece al bloque de la dimensión…`,opts:o.map(i=>DIMS[i-1].n),ans:o.indexOf(f.b),why:`Es la fábula del día ${f.d}.`,kind:'Nivel 2 · Brote'});});
+ (F.filter(f=>f.a&&f.a.find(x=>/Aroma/.test(x[0]))).length>=4?sample(F.filter(f=>f.a&&f.a.find(x=>/Aroma/.test(x[0]))),3):[]).forEach(f=>{const ar=f.a.find(x=>/Aroma/.test(x[0]))[1];const others=sample(F.filter(x=>x.d!==f.d&&x.a&&x.a.find(y=>/Aroma/.test(y[0]))),3).map(x=>x.a.find(y=>/Aroma/.test(y[0]))[1]);const o=shuffle([ar,...others]);Q.push({q:`¿Qué aroma sugiere el anclaje sensorial de «${f.t}»?`,opts:o,ans:o.indexOf(ar),why:`Día ${f.d}. Los aromas son sugerencias opcionales.`,kind:'Nivel 3 · Árbol'});});
  quizWithEnd(el,Q,key);};
 
 /* laberinto */
@@ -1314,8 +1454,9 @@ function renderRecorrido(){const el=document.getElementById('recorrido');el.inne
 
 /* ---------- tabs ---------- */
 const TABS=['hoy','leer','juegos','recorrido'];
+window.__irDia=d=>{sel=d;showTab('leer');};
 function showTab(id){TABS.forEach(t=>{const on=t===id;document.getElementById('t-'+t).setAttribute('aria-selected',on);document.getElementById(t).hidden=!on;});try{localStorage.setItem(KEY+'.tab',id);}catch(e){}render(id);window.scrollTo({top:0});}
-function render(id){if(id==='hoy')renderHoy();if(id==='leer')renderLeer();if(id==='juegos'){renderJuegos();}if(id==='recorrido')renderRecorrido();}
+function render(id){try{Voz.parar();}catch(e){}if(id==='hoy')renderHoy();if(id==='leer')renderLeer();if(id==='juegos'){renderJuegos();}if(id==='recorrido')renderRecorrido();}
 function renderAll(){renderWho();const t=TABS.find(t=>!document.getElementById(t).hidden)||'hoy';render(t);}
 TABS.forEach(t=>document.getElementById('t-'+t).addEventListener('click',()=>showTab(t)));
 window.renderAll=renderAll;sel=dayOfYear();renderWho();
