@@ -1093,11 +1093,39 @@ function pagina(d, k) {
   return PIMG.get(key);
 }
 function prefetchDia(d) { if (PAGS[d]) for (let k = 1; k <= PAGS[d]; k++) pagina(d, k).catch(() => {}); }
+/* ---------- marca invisible (forense) ----------
+   Patrón de bloques ±AMP en la luminosidad, único por comprador (semilla = su correo).
+   No se ve a simple vista y la IA no lo «limpia» porque no sabe que está; detector.html lo identifica. */
+const MI = { COLS: 96, AMP: 4 };
+function miHash(s) { let h = 2166136261; for (const ch of String(s)) { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+function miRng(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function miPatron(clave, cols, rows) { const r = miRng(miHash('MIELSY|' + String(clave).trim().toLowerCase())), p = new Int8Array(cols * rows); for (let i = 0; i < p.length; i++) p[i] = r() < 0.5 ? -1 : 1; return p; }
+/** Interpolación suave entre los centros de los bloques (sin bordes visibles). */
+function miCampo(n, celdas) { const t = new Float32Array(n), i0 = new Int32Array(n); for (let k = 0; k < n; k++) { const u = (k + 0.5) * celdas / n - 0.5, a = Math.max(0, Math.min(celdas - 2, Math.floor(u))), f = Math.max(0, Math.min(1, u - a)); i0[k] = a; t[k] = f * f * (3 - 2 * f); } return { t, i0 }; }
+function marcaInvisible(cv, clave) {
+  if (!clave) return;
+  try {
+    const W = cv.width, H = cv.height, cols = MI.COLS, rows = Math.max(2, Math.round(cols * H / W)), p = miPatron(clave, cols, rows);
+    const X = miCampo(W, cols), Y = miCampo(H, rows);
+    const x = cv.getContext('2d'), img = x.getImageData(0, 0, W, H), d = img.data;
+    for (let y = 0; y < H; y++) {
+      const r0 = Y.i0[y] * cols, r1 = r0 + cols, ty = Y.t[y];
+      for (let xx = 0, i = y * W * 4; xx < W; xx++, i += 4) {
+        const c = X.i0[xx], tx = X.t[xx];
+        const v = MI.AMP * ((p[r0 + c] * (1 - tx) + p[r0 + c + 1] * tx) * (1 - ty) + (p[r1 + c] * (1 - tx) + p[r1 + c + 1] * tx) * ty);
+        // Solo en el eje amarillo–azul: el ojo casi no lo distingue
+        d[i] += 0.5 * v; d[i + 1] += 0.5 * v; d[i + 2] -= v;
+      }
+    }
+    x.putImageData(img, 0, 0);
+  } catch (e) { /* si el navegador no deja leer el lienzo, queda solo la marca visible */ }
+}
 /** Dibuja la página en un lienzo con la marca de agua incrustada en los píxeles. */
 function lienzoPagina(im) {
   const W = Math.min(im.naturalWidth, 1500), H = Math.round(im.naturalHeight * W / im.naturalWidth);
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H; cv.className = 'pg';
   const x = cv.getContext('2d'); x.drawImage(im, 0, 0, W, H);
+  marcaInvisible(cv, (S.cuenta || {}).email);
   const c = S.cuenta || {}, t = (c.email || '') + ' · ' + (c.licencia || '365 Fábulas MIELSY');
   const fs = Math.round(W / 52);
   x.save(); x.font = `700 ${fs}px Nunito, Arial, sans-serif`; x.fillStyle = 'rgba(124,111,163,0.17)'; x.textAlign = 'center';
