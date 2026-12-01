@@ -391,7 +391,7 @@ canvas.pg{width:100%;height:auto;display:block;border-radius:10px;box-shadow:0 1
 /* Protección: sin selección ni copia del libro (sí en los campos propios); contenido velado si sale de la ventana o pulsa Impr Pant */
 #appWrap,#modalRoot{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #appWrap input,#appWrap textarea,#appWrap [contenteditable],#modalRoot input,#modalRoot textarea{-webkit-user-select:text;user-select:text}
-body.protegido :is(.fable,.libro,.hoja,.visor-area,#readBox,#hoy){filter:blur(22px) saturate(.4);transition:filter .05s}
+body.protegido :is(.fable,.libro,.hoja,.visor-area,#readBox,#hoy),body.fuera :is(.fable,.libro,.hoja,.visor-area,#readBox,#hoy){filter:blur(22px) saturate(.4);transition:filter .05s}
 .velo{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;background:rgba(20,18,30,.35);cursor:pointer}
 body.protegido .velo{display:flex}
 .velo div{background:#fff;color:#23303C;border-radius:16px;padding:18px 22px;max-width:340px;text-align:center;font:600 1rem/1.4 var(--body);box-shadow:0 12px 40px rgba(0,0,0,.3)}
@@ -887,7 +887,7 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 /* ---------- marca de agua y protección ---------- */
 function marcaDeAgua(email, lic) {
   const t = (email + ' · ' + (lic || '365 Fábulas MIELSY')).replace(/[<>&"]/g, '');
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="420" height="240"><text x="210" y="125" text-anchor="middle" transform="rotate(-24 210 120)" font-family="Nunito,Arial,sans-serif" font-size="15" font-weight="700" fill="#7C6FA3" fill-opacity=".10">${t}</text></svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="420" height="240"><text x="210" y="125" text-anchor="middle" transform="rotate(-24 210 120)" font-family="Nunito,Arial,sans-serif" font-size="15" font-weight="700" fill="#7C6FA3" fill-opacity=".16">${t}</text></svg>`;
   const el = document.getElementById('wm');
   el.style.backgroundImage = `url("data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}")`;
   el.hidden = false;
@@ -1100,13 +1100,15 @@ function lienzoPagina(im) {
   const x = cv.getContext('2d'); x.drawImage(im, 0, 0, W, H);
   const c = S.cuenta || {}, t = (c.email || '') + ' · ' + (c.licencia || '365 Fábulas MIELSY');
   const fs = Math.round(W / 52);
-  x.save(); x.font = `700 ${fs}px Nunito, Arial, sans-serif`; x.fillStyle = 'rgba(124,111,163,0.11)'; x.textAlign = 'center';
+  x.save(); x.font = `700 ${fs}px Nunito, Arial, sans-serif`; x.fillStyle = 'rgba(124,111,163,0.17)'; x.textAlign = 'center';
   x.translate(W / 2, H / 2); x.rotate(-0.42);
   const stepX = fs * 22, stepY = fs * 7;
   for (let yy = -H; yy <= H; yy += stepY) for (let xx = -W - ((yy / stepY) % 2) * stepX / 2; xx <= W; xx += stepX) x.fillText(t, xx, yy);
   x.restore();
-  x.font = `600 ${Math.round(fs * 0.62)}px Nunito, Arial, sans-serif`; x.fillStyle = 'rgba(60,60,80,0.55)'; x.textAlign = 'right';
-  x.fillText('Licencia personal · ' + t, W - fs, H - fs * 0.6);
+  // Pie visible: a quién pertenece la copia y cuándo se abrió (si alguien comparte una captura, se sabe de quién es)
+  const hoy = new Date().toLocaleDateString('es-GT', { day: '2-digit', month: '2-digit', year: 'numeric' });
+  x.font = `700 ${Math.round(fs * 0.66)}px Nunito, Arial, sans-serif`; x.fillStyle = 'rgba(40,40,60,0.85)'; x.textAlign = 'right';
+  x.fillText('Licencia personal e intransferible · ' + t + ' · ' + hoy, W - fs, H - fs * 0.6);
   cv.addEventListener('contextmenu', e => e.preventDefault());
   return cv;
 }
@@ -1513,6 +1515,12 @@ function tarjetaIEBI(){
   window.addEventListener('keydown', e => { if (e.key === 'PrintScreen' || (e.metaKey && e.shiftKey && ['3', '4', '5', 's'].includes((e.key || '').toLowerCase()))) ocultar(); }, true);
   // Herramientas de recorte (Win+Shift+S, etc.) sacan el foco de la ventana: el libro se vela hasta volver
   window.addEventListener('blur', ocultar);
+  // En computadora: si el puntero sale de la página (por ejemplo, hacia la barra de tareas para abrir
+  // la herramienta de recortes), el libro se difumina; vuelve a verse al regresar el puntero.
+  if (window.matchMedia && window.matchMedia('(pointer:fine)').matches) {
+    document.documentElement.addEventListener('mouseleave', () => document.body.classList.add('fuera'));
+    document.documentElement.addEventListener('mouseenter', () => document.body.classList.remove('fuera'));
+  }
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') ocultar(); });
 })();
 
